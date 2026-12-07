@@ -17,6 +17,13 @@ public class Mobil extends Kendaraan implements DapatDiservis, DapatAsuransi {
         System.out.printf("[Mobil] Plat: %-10s | Merk: %-12s | Tahun: %d | Sewa: Rp%-7d | Kursi: %d | Status: %s\n",
             this.getPlatNomor(), this.getMerk(), this.getTahunKeluaran(), this.getBiayaSewa(), this.jumlahKursi, teksStatus);
     }
+    
+    @Override
+    public String getInfoTeks() {
+        String teksStatus = this.getStatusDipinjam() ? "Dipinjam" : "Tersedia";
+        return String.format("[Mobil] %s | %s (%d) | Rp%d/hari | %d Kursi | [%s]",
+            this.getPlatNomor(), this.getMerk(), this.getTahunKeluaran(), this.getBiayaSewa(), this.jumlahKursi, teksStatus);
+    }
 
     @Override
     public void caraSewa() { System.out.println("-> Syarat Sewa Mobil: Wajib jaminan KTP, KK, dan SIM A."); }

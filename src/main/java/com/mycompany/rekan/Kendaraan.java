@@ -44,7 +44,13 @@ public abstract class Kendaraan implements Serializable {
         System.out.printf("Plat: %-10s | Merk: %-15s | Tahun: %d | Sewa: Rp%d/hari | Status: %s\n", 
                           this.platNomor, this.merk, this.tahunKeluaran, this.biayaSewa, teksStatus);
     }
-
+    
+    public String getInfoTeks() {
+    String teksStatus = this.statusDipinjam ? "Dipinjam" : "Tersedia";
+    return String.format("Plat: %s | Merk: %s | Tahun: %d | Sewa: Rp%d/hari | Status: %s", 
+                         this.platNomor, this.merk, this.tahunKeluaran, this.biayaSewa, teksStatus);
+}
+    
     public void caraSewa() {
         System.out.println("-> Syarat Sewa: Membawa KTP Asli.");
     }

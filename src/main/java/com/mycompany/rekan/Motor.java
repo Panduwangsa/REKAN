@@ -17,6 +17,13 @@ public class Motor extends Kendaraan implements DapatDiservis {
         System.out.printf("[Motor] Plat: %-10s | Merk: %-12s | Tahun: %d | Sewa: Rp%-7d | Transmisi: %s | Status: %s\n",
             this.getPlatNomor(), this.getMerk(), this.getTahunKeluaran(), this.getBiayaSewa(), this.jenisTransmisi, teksStatus);
     }
+    
+    @Override
+    public String getInfoTeks() {
+        String teksStatus = this.getStatusDipinjam() ? "Dipinjam" : "Tersedia";
+        return String.format("[Motor] %s | %s (%d) | Rp%d/hari | %s | [%s]",
+            this.getPlatNomor(), this.getMerk(), this.getTahunKeluaran(), this.getBiayaSewa(), this.jenisTransmisi, teksStatus);
+    }
 
     @Override
     public void caraSewa() { System.out.println("-> Syarat Sewa Motor: Wajib jaminan KTP dan SIM C."); }

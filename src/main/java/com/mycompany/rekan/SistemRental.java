@@ -133,4 +133,86 @@ public class SistemRental {
     public Pelanggan getPelanggan(String nik) { return dataPelanggan.get(nik); }
     public Kendaraan getKendaraanInt(int index) { return daftarKendaraan.get(index); }
     public int getJumlahKendaraan() { return daftarKendaraan.size(); }
+    
+    public String getNamaSistem() {
+        return this.namaSistem;
+    }
+
+    public int getJumlahPelanggan() {
+        return this.dataPelanggan.size();
+    }
+
+    public String getSemuaKendaraanTeks() {
+        if (daftarKendaraan.isEmpty()) {
+            return "Belum ada kendaraan yang tersimpan di garasi.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarKendaraan.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(daftarKendaraan.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariKendaraanLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaKendaraanTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (Kendaraan k : daftarKendaraan) {
+            if (k.getMerk().toLowerCase().contains(kataKunci.trim().toLowerCase()) ||
+                k.getPlatNomor().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ")
+                  .append(k.getInfoTeks())
+                  .append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada kendaraan yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
+    
+    public Kendaraan cariKendaraanByPlat(String platNomor) {
+        for (Kendaraan k : daftarKendaraan) {
+            if (k.getPlatNomor().equalsIgnoreCase(platNomor.trim())) {
+                return k;
+            }
+        }
+        return null;
+    }
+    
+    public String getSemuaPelangganTeks() {
+        if (dataPelanggan.isEmpty()) {
+            return "Belum ada pelanggan yang terdaftar.";
+        }
+        StringBuilder sb = new StringBuilder("Daftar Pelanggan Terdaftar:\n");
+        int nomor = 1;
+        for (Pelanggan p : dataPelanggan.values()) {
+            sb.append(nomor++).append(". NIK: ")
+              .append(p.getNik()).append(" | Nama: ")
+              .append(p.getNama()).append("\n");
+        }
+        return sb.toString();
+    }
+    
+    public String getLogTransaksiTeks() {
+        try {
+            File fileLog = new File("log_transaksi.txt");
+            if (!fileLog.exists()) {
+                return "Belum ada riwayat log transaksi tersimpan.";
+            }
+            StringBuilder sb = new StringBuilder("--- Riwayat Log Transaksi ---\n");
+            Scanner mesinBaca = new Scanner(fileLog);
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+            mesinBaca.close();
+            return sb.toString();
+        } catch (FileNotFoundException e) {
+            return "Gagal membuka file log transaksi.";
+        }
+    }
 }
