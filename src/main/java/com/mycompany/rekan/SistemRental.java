@@ -215,4 +215,19 @@ public class SistemRental {
             return "Gagal membuka file log transaksi.";
         }
     }
+    
+    public void setNamaSistem(String namaSistem) {
+        this.namaSistem = namaSistem;
+    }
+
+    public ArrayList<Kendaraan> getDaftarKendaraan() {
+        return this.daftarKendaraan;
+    }
+
+    public void hapusKendaraan(int index) {
+        if (index >= 0 && index < daftarKendaraan.size()) {
+            daftarKendaraan.remove(index);
+            Kendaraan.totalKendaraanBerhasilDibuat = daftarKendaraan.size();
+        }
+    }
 }

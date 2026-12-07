@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="920" prefHeight="680" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.rekan.DashboardController">
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #1f3a5f;">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label fx:id="lblAppTitle" text="REKAN DASHBOARD" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPetugasAktif" text="Petugas: -" style="-fx-text-fill: #e2e8f0; -fx-font-size: 13px;"/>
+            <Button text="Ubah Nama" onAction="#handleUbahNama"/>
+            <Button text="Logout" onAction="#handleLogout" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" prefWidth="220" style="-fx-background-color: #e9eef5; -fx-border-color: #cbd5e1; -fx-border-width: 0 1 0 0;">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <Label text="PANEL KONTROL" style="-fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+            <Label fx:id="lblStatistik" style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+
+            <Button text="Simpan Data (.dat)" maxWidth="Infinity" onAction="#handleSimpanFile"/>
+            <Button text="Muat Ulang Daftar" maxWidth="Infinity" onAction="#handleRefresh"/>
+            <Button text="Lihat Pelanggan" maxWidth="Infinity" onAction="#handleLihatPelanggan"/>
+            <Button text="Riwayat Transaksi" maxWidth="Infinity" onAction="#handleLogTransaksi"/>
+            <Button text="Hapus Kendaraan" maxWidth="Infinity" onAction="#handleHapusKendaraan" style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+
+            <Label text="Tip: Klik ganda area daftar kendaraan untuk refresh cepat." wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <Label text="Tambah Kendaraan Baru" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+            <GridPane hgap="10" vgap="6">
+                <Label text="Jenis Kendaraan:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cbJenis" prefWidth="220" onAction="#handlePilihJenis" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Tanggal Masuk:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <DatePicker fx:id="dpTanggalMasuk" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Plat Nomor:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="tfPlat" promptText="Contoh: BE 4444 AA" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Merk:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="tfMerk" promptText="Contoh: Honda Brio" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Tahun Keluaran:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="tfTahun" promptText="Contoh: 2024" onKeyPressed="#handleEnterTambah" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Biaya Sewa / Hari:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <TextField fx:id="tfBiaya" promptText="Contoh: 300000" onKeyPressed="#handleEnterTambah" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                <Label fx:id="lblKhusus" text="Jumlah Kursi:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="tfKhusus" promptText="Contoh: 5" onKeyPressed="#handleEnterTambah" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <CheckBox fx:id="chkTersedia" text="Tersedia disewa" selected="true" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                <TextArea fx:id="taCatatan" promptText="Catatan kondisi (opsional)" prefRowCount="1" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+                <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                    <Button fx:id="btnTambah" text="Tambah Kendaraan" onAction="#handleTombolForm" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button fx:id="btnReset" text="Reset" onAction="#handleTombolForm"/>
+                </HBox>
+            </GridPane>
+
+            <Label text="Transaksi Sewa Kendaraan" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="tfNikSewa" promptText="NIK (misal: 320111)" prefWidth="140"/>
+                <TextField fx:id="tfPlatSewa" promptText="Plat (misal: BE 1111 XX)" prefWidth="150"/>
+                <TextField fx:id="tfDurasiSewa" promptText="Hari" prefWidth="60"/>
+                <Button text="Proses Sewa" onAction="#handleProsesSewa" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Cari Kendaraan:"/>
+                <TextField fx:id="tfCari" promptText="Ketik merk atau plat nomor untuk Live Search..." onKeyReleased="#handleLiveSearch" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <TextArea fx:id="taDaftarKendaraan" editable="false" prefRowCount="8" onMouseClicked="#handleKlikDaftar" style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-border-width: 1 0 0 0;">
+            <padding><Insets top="8" right="15" bottom="8" left="15"/></padding>
+            <Label fx:id="lblStatusBar" text="Siap digunakan." style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
