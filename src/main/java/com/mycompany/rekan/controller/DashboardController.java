@@ -19,7 +19,7 @@ import javafx.scene.input.MouseEvent;
  * Controller utama untuk {@code DashboardView.fxml} yang menghubungkan antarmuka
  * dengan lapisan Model {@link SistemRental}.
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public class DashboardController {

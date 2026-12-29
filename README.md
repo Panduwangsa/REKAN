@@ -1,6 +1,6 @@
 # REKAN (Rental Kendaraan)
 
-Aplikasi desktop untuk mengelola penyewaan mobil, motor, dan sepeda listrik. Dibuat bertahap selama praktikum Pemrograman Berorientasi Objek, Ilmu Komputer Universitas Lampung.
+Aplikasi desktop untuk mengelola penyewaan mobil, motor, dan sepeda listrik. Proyek individu Muhammad Pandu Wangsa, dibuat bertahap selama praktikum Pemrograman Berorientasi Objek, Ilmu Komputer Universitas Lampung.
 
 ![Tab manajemen kendaraan](docs/kendaraan.jpg)
 

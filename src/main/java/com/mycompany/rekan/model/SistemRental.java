@@ -9,7 +9,7 @@ import java.util.*;
  * Bertanggung jawab menegakkan aturan bisnis, enkapsulasi koleksi, transaksi penyewaan,
  * serta persistensi data menggunakan File I/O ({@code .dat} dan {@code .txt}).
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public class SistemRental {

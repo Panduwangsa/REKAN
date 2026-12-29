@@ -6,7 +6,7 @@ import java.io.Serializable;
  * Kelas abstrak induk yang merepresentasikan entitas kendaraan pada sistem REKAN.
  * Mengimplementasikan {@link Serializable} untuk mendukung persistensi data berbasis File I/O.
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public abstract class Kendaraan implements Serializable {

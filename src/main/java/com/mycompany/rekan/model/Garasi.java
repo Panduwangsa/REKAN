@@ -3,7 +3,7 @@ package com.mycompany.rekan.model;
 /**
  * Merepresentasikan fasilitas garasi utama milik sistem rental kendaraan.
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public class Garasi {

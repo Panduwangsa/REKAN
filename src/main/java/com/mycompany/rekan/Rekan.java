@@ -19,7 +19,7 @@ import javafx.stage.Stage;
  * Kelas utama (Bootstrapper) aplikasi desktop JavaFX REKAN.
  * Bertugas menginisialisasi Model, memuat View FXML, dan menyuntikkan dependensi ke Controller.
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public class Rekan extends Application {

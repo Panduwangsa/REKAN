@@ -6,7 +6,7 @@ import java.io.Serializable;
  * Merepresentasikan entitas pelanggan penyewa kendaraan pada sistem REKAN.
  * Menegakkan aturan validasi format NIK (6–16 digit angka) dan panjang minimal nama.
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public class Pelanggan implements Serializable {

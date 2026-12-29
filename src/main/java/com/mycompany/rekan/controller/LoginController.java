@@ -10,7 +10,7 @@ import javafx.scene.control.TextField;
 /**
  * Controller untuk menangani interaksi pengguna pada {@code LoginView.fxml}.
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public class LoginController {

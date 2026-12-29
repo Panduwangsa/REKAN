@@ -7,7 +7,7 @@ import java.time.LocalDate;
 /**
  * Layanan pencatatan transaksi penyewaan kendaraan dan penulisan log ke berkas teks.
  *
- * @author Tim REKAN Unila
+ * @author Muhammad Pandu Wangsa
  * @version 2.0
  */
 public class TransaksiSewa {
